@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micaela's Personal Website</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+    color: #333;
+}
+
+/* Navigation Bar */
+nav {
+    background: linear-gradient(90deg, #5b2c6f, #884ea0);
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 10px #0003;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+nav li {
+    position: relative;
+}
+
+nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 18px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #d7bde2;
+    color: #5b2c6f;
+    transform: translateY(-2px);
+}
+
+/* Dropdown Menu */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: #5b2c6f;
+    min-width: 170px;
+    top: 100%;
+    left: 0;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 10px #0003;
+}
+
+.dropdown-content a {
+    padding: 12px 15px;
+    border-radius: 0;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* Sections */
+section {
+    min-height: 400px;
+    padding: 70px 30px;
+    text-align: center;
+    scroll-margin-top: 70px;
+}
+
+section h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+#home {
+    background: linear-gradient(135deg, #d6eaf8, #aed6f1);
+}
+
+#about {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+}
+
+#gallery {
+    background: linear-gradient(135deg, #fff9c4, #fff3b0);
+}
+
+#photos {
+    background: #fff4cc;
+}
+
+#videos {
+    background: #d5f5e3;
+}
+
+#projects {
+    background: #e8daef;
+}
+
+#contact {
+    background: #e5e7e9;
+}
+
+/* Home */
+.welcome {
+    max-width: 800px;
+    margin: auto;
+}
+
+.welcome p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Profile Picture */
+.transform-box {
+    width: 180px;
+    height: 180px;
+    margin: 35px auto;
+    transition: 0.8s;
+}
+
+.transform-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid white;
+    box-shadow: 0 5px 15px #0003;
+}
+
+.transform-box:hover {
+    transform: rotate(10deg) scale(1.15) translateY(-10px);
+}
+
+/* About and Contact */
+.about-card,
+.contact-card {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0002;
+}
+
+.about-card p,
+.contact-card p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+/* Gallery */
+.gallery-intro {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Photos */
+.photo-container,
+.project-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.photo-card,
+.project-card {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0003;
+    transition: 0.4s;
+}
+
+.photo-card:hover,
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+#photos img {
+    width: 250px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo-card p {
+    font-weight: bold;
+}
+
+/* Videos */
+.video-container {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+video {
+    width: 100%;
+    max-width: 650px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0003;
+}
+
+/* Projects */
+.project-card {
+    width: 250px;
+    padding: 25px;
+}
+
+.project-card h3 {
+    color: #5b2c6f;
+}
+
+/* CSS Animation */
+.animation-box {
+    width: 100px;
+    height: 100px;
+    background: crimson;
+    position: relative;
+    animation: moveBox 4s infinite;
+    margin: 50px auto;
+    border-radius: 15px;
+}
+
+@keyframes moveBox {
+    0% {
+        left: 0;
+        background: crimson;
+        transform: rotate(0);
+    }
+
+    50% {
+        left: 150px;
+        background: gold;
+        transform: rotate(180deg);
+    }
+
+    100% {
+        left: 0;
+        background: crimson;
+        transform: rotate(360deg);
+    }
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    nav ul {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    section {
+        padding: 50px 20px;
+    }
+
+    section h1 {
+        font-size: 32px;
+    }
+
+    #photos img {
+        width: 220px;
+        height: 170px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+<ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+
+    <li class="dropdown">
+        <a href="#gallery">Gallery ▾</a>
+
+        <div class="dropdown-content">
+            <a href="#photos">Photos</a>
+            <a href="#videos">Videos</a>
+            <a href="#projects">Projects</a>
+        </div>
+    </li>
+
+    <li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+
+<div class="welcome">
+
+    <h1>Welcome to My Personal Website!</h1>
+
+    <p>
+        Hello! I'm <strong>Micaela S. Grafil</strong>.
+        Welcome to my personal website where you can learn
+        more about me, my hobbies, interests, and projects.
+    </p>
+
+    <div class="transform-box">
+        <img src="mic.jfif" alt="Micaela's Picture">
+    </div>
+
+    <h2>My CSS Animation</h2>
+
+    <div class="animation-box"></div>
+
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+
+<h1>About Me</h1>
+
+<div class="about-card">
+
+    <p><strong>Name:</strong> Micaela S. Grafil</p>
+
+    <p><strong>Grade Level:</strong> Grade 10</p>
+
+    <p><strong>Hobbies:</strong> Playing online games and watching K-drama.</p>
+
+    <p><strong>Dream Job:</strong> To become a Teacher.</p>
+
+    <p>
+        I am a student who enjoys learning new things,
+        spending time doing my hobbies, and creating fun projects.
+    </p>
+
+</div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery">
+
+<h1>My Gallery</h1>
+
+<p class="gallery-intro">
+    Welcome to my gallery! Here you can see some of my
+    favorite photos, videos, and projects.
+</p>
+
+</section>
+
+<!-- Photos Section -->
+<section id="photos">
+
+<h1>My Photos</h1>
+
+<div class="photo-container">
+
+    <div class="photo-card">
+        <img src="mic.jfif" alt="Photo 1">
+        <p>Favorite Photo</p>
+    </div>
+
+    <div class="photo-card">
+        <img src="my baby.jfif" alt="Photo 2">
+        <p>Favorite Person</p>
+    </div>
+
+    <div class="photo-card">
+        <img src="family.jfif" alt="Photo 3">
+        <p>Special Moment</p>
+    </div>
+
+</div>
+</section>
+
+<!-- Videos Section -->
+<section id="videos">
+
+<h1>My Videos</h1>
+
+<div class="video-container">
+
+    <video controls>
+        <source src="My Favorite video.mp4" type="video/mp4">
+        Your browser does not support the video element.
+    </video>
+
+</div>
+
+<p>This section contains one of my favorite videos.</p>
+
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+
+<h1>My Projects</h1>
+
+<div class="project-container">
+
+    <div class="project-card">
+        <h3>Personal Website</h3>
+        <p>A personal website created using HTML and CSS.</p>
+    </div>
+
+    <div class="project-card">
+        <h3>School Project</h3>
+        <p>A project created as part of my school activities.</p>
+    </div>
+
+    <div class="project-card">
+        <h3>Future Project</h3>
+        <p>More creative projects will be added here soon!</p>
+    </div>
+
+</div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+
+<h1>Contact Me</h1>
+
+<div class="contact-card">
+
+    <p><strong>Name:</strong> Micaela S. Grafil</p>
+
+    <p><strong>Grade:</strong> Grade 10</p>
+
+    <p><strong>Email:</strong> micaelagrafil3@gmail.com</p>
+
+    <p>Thank you for visiting my personal website!</p>
+
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+
+<p>&copy; 2026 Micaela S. Grafil</p>
+
+<p>My Personal Website</p>
+
+</footer>
+
+</body>
+</html>
